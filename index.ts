@@ -39,3 +39,13 @@ function printOrder(order: Order): void {
     `${order.name} | подытог: ${result.subtotal} | доставка: ${result.delivery} | срочность: ${result.urgency} | итого: ${result.total}`,
   );
 }
+
+// Проверочные заказы.
+const orders: Order[] = [
+  { name: "Набор стикеров", price: 250, quantity: 4, delivery: "pickup", urgent: false },
+  { name: "Футболка", price: 1200, quantity: 2, delivery: "courier", urgent: true },
+];
+
+for (const order of orders) {
+  printOrder(order);
+}
