@@ -31,8 +31,34 @@ function calculateOrder(order: Order) {
   return { subtotal, delivery, urgency, total };
 }
 
-// Печатает расчёт заказа одной строкой.
+// Проверяет значения заказа во время выполнения.
+// Возвращает null для корректного заказа и текст причины для некорректного.
+function validateOrder(order: Order): string | null {
+  if (order.name.trim() === "") {
+    return "название не должно быть пустым";
+  }
+
+  if (!Number.isFinite(order.price) || order.price < 0) {
+    return "цена должна быть неотрицательным конечным числом";
+  }
+
+  if (!Number.isInteger(order.quantity) || order.quantity <= 0) {
+    return "количество должно быть целым числом больше 0";
+  }
+
+  return null;
+}
+
+// Сначала проверяет заказ: печатает расчёт для корректного
+// и только сообщение об ошибке для некорректного.
 function printOrder(order: Order): void {
+  const error = validateOrder(order);
+
+  if (error !== null) {
+    console.log(`Ошибка заказа «${order.name}»: ${error}`);
+    return;
+  }
+
   const result = calculateOrder(order);
 
   console.log(
